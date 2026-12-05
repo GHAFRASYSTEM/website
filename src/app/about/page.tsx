@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getAboutContent, getTeamMembers } from '@/lib/content'
+import { DEVELOPERS } from '@/lib/developers'
 import FAQ from '@/components/about/FAQ'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -229,6 +230,66 @@ export default function AboutPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-block w-16 h-1 bg-primary-500 rounded-full mb-6" />
+            <h2 className="font-heading text-3xl md:text-4xl font-bold gradient-title mb-4">
+              Meet the tech team
+            </h2>
+            <p className="text-neutral-600 max-w-2xl mx-auto">
+              The volunteers who design, build and run GHAFRA&apos;s website, admin dashboard and mobile app.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {DEVELOPERS.map((dev) => {
+              const links = [
+                { href: dev.linkedin, label: 'LinkedIn' },
+                { href: dev.github, label: 'GitHub' },
+                { href: dev.portfolio, label: 'Portfolio' },
+              ].filter((l): l is { href: string; label: string } => Boolean(l.href))
+              return (
+                <div key={dev.name} className="card card-team flex flex-col">
+                  <div className="card-img-wrap relative h-72 bg-neutral-100">
+                    <Image
+                      src={dev.image}
+                      alt={dev.name}
+                      fill
+                      className="object-cover object-top"
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-heading font-semibold text-lg text-neutral-900">{dev.name}</h3>
+                    <p className="text-sm font-medium mb-2">
+                      <span className="inline-block bg-gradient-to-r from-tertiary-600 to-tertiary-500 bg-clip-text text-transparent">
+                        {dev.role}
+                      </span>
+                    </p>
+                    <p className="text-neutral-600 text-sm">{dev.bio}</p>
+                    {links.length > 0 && (
+                      <div className="mt-auto flex flex-wrap gap-3 pt-4 text-sm font-medium">
+                        {links.map((l) => (
+                          <a
+                            key={l.label}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary-700 hover:text-primary-900 hover:underline"
+                          >
+                            {l.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
