@@ -242,7 +242,7 @@ export default function AboutPage() {
               Meet the tech team
             </h2>
             <p className="text-neutral-600 max-w-2xl mx-auto">
-              The volunteers who design, build and run GHAFRA&apos;s website, admin dashboard and mobile app.
+              The team that builds, manages and ships GHAFRA&apos;s technology infrastructure.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
