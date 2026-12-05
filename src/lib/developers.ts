@@ -22,18 +22,6 @@ export const DEVELOPERS: Developer[] = [
     portfolio: 'https://agyemangdev-portfolio.vercel.app/',
   },
   {
-    name: 'Asante Kelvin Junior',
-    role: 'Web Full-Stack Developer',
-    image: '/images/developers/kelvin.jpg',
-    bio: "Full-stack web developer building GHAFRA's web platform, from the interface to the server.",
-  },
-  {
-    name: 'Dziedzoave Nutifafa Adzo',
-    role: 'Web Frontend Developer',
-    image: '/images/developers/nutifafa.jpg',
-    bio: 'Crafts clean, responsive web interfaces for GHAFRA, including the admin dashboard.',
-  },
-  {
     name: 'Derrick Marfo',
     role: 'Software Engineer & AI Specialist',
     image: '/images/developers/derrick.jpg',
@@ -57,5 +45,17 @@ export const DEVELOPERS: Developer[] = [
     bio: "Co-designed and developed GHAFRA's website.",
     linkedin: 'https://www.linkedin.com/in/antonadjei/',
     github: 'https://github.com/tonyadjei',
+  },
+  {
+    name: 'Asante Kelvin Junior',
+    role: 'Web Full-Stack Developer',
+    image: '/images/developers/kelvin.jpg',
+    bio: "Full-stack web developer building GHAFRA's web platform, from the interface to the server.",
+  },
+  {
+    name: 'Dziedzoave Nutifafa Adzo',
+    role: 'Web Frontend Developer',
+    image: '/images/developers/nutifafa.jpg',
+    bio: 'Crafts clean, responsive web interfaces for GHAFRA, including the admin dashboard.',
   },
 ]
